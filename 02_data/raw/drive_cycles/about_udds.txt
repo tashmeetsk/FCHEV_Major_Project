@@ -1,0 +1,6 @@
+EPA city drive cycle (UDDS), source [2]. One row per second. Both files are the same cycle.
+
+udds.csv          speed in m/s. Our code uses this one. Copied from NREL's FASTSim repository on GitHub.
+udds_epa_mph.csv  speed in mph, downloaded from the EPA website. Kept as the original.
+
+Check done: EPA speed x 0.44704 matches udds.csv at all 1,370 points (rounding only).

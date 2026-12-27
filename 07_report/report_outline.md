@@ -1,0 +1,64 @@
+# Report plan and key details
+
+This is the running checklist for the final report. Add to it whenever a step is finished.
+
+## DTU format (from the DTU guidelines dated 18 April 2018)
+
+- A4 paper. Margins: left 35 mm; top, bottom and right 25 mm.
+- Times New Roman 12, 1.5 line spacing. Declaration, certificate, abstract and acknowledgement: double spacing.
+- Order: cover, declaration, certificate, abstract, acknowledgement, contents, list of tables, list of figures, symbols and abbreviations, chapters, appendices, references.
+- Abstract: two pages at most. Acknowledgement: one page at most.
+- Roman page numbers for the front pages, then 1, 2, 3 from Chapter 1.
+- Chapter heading centred, 50 mm from the top of the page.
+- Table captions above, figure captions below, numbered by chapter (Table 2.1, Fig. 3.4). Equations numbered (2.1).
+- References in IEEE style.
+- Similarity 20% or less. Two copies plus a soft copy. Navy blue cover with silver-white print.
+- The guidelines disagree with themselves on page number position (bottom centre in section 5, top right in 8.1) and table numbers (Roman in 6.11, 2.1 style in 8.3). We follow the mid-term report: bottom centre, and Table 2.1 style.
+- Until the end, reference numbers match the source sheet. Renumber them in order of appearance in the final version.
+
+## Chapters
+
+| Chapter | Content | From step | Status |
+|---|---|---|---|
+| 1. Introduction | Background, problem statement, objectives, scope | 2 | Draft ready |
+| 2. Literature review | What others have done, and the gap | 2 | To do |
+| 3. Data and vehicle model | Sources, car values, drive cycle, power needed, check against the real test | 3 | Data collected |
+| 4. Battery-only and fuel-cell-only cars | Models, and checks against real data | 4, 5 | To do |
+| 5. Where each falls short, and our hypothesis | Comparison of the two, then the hypothesis | 6, 7 | To do |
+| 6. Hybrid and power management | Hybrid model, EMS methods, Simulink model | 8 | To do |
+| 7. Results and comparison | All three cars on the same measures | 9 | To do |
+| 8. Blender model | Power flow display | 10 | To do |
+| 9. Conclusion and future scope | Findings, limits, future work | 11 | To do |
+
+## Key details that must go in
+
+### Chapter 3
+- Three cars, one body. Only the power source changes, so the comparison is fair.
+- Mirai values: 1,928 kg; A = 143.8 N, B = 1.990 N/(m/s), C = 0.4072 N/(m/s)^2 [1].
+- Drive cycle: EPA city cycle (UDDS), 1,370 points, 11.99 km. The EPA file in mph matches our m/s file at every point.
+- Results: peak 40.8 kW, average 4.4 kW, peak braking -32.2 kW, driving 1.68 kWh, braking 0.81 kWh (48%), 17 stops.
+- Check: our 139.8 Wh/km at the wheels against about 142.8 Wh/km from the Argonne test, about 2% apart. The 142.8 is our calculation: 217.3 (Table A-1, p. 870) x 0.657 (Table 3, p. 867). It is not printed in the paper. Page numbers are from the journal version.
+- Mirai test 61712010, second run (hot-start city cycle): 78.1 g hydrogen, 217 Wh/km.
+
+### Chapters 4 to 7
+- Fuel cell: stack 114.6 kW, net system 90 kW, peak efficiency 63.7%, 58% at 25% power [1].
+- State that equal weight is a simplification, then show the effect of a heavier EV battery.
+- Write the hypothesis before running the hybrid.
+- Report it honestly if the hybrid does not win on something.
+- Wear measure, from Pei et al. [12], Equation (3): loss per hour = 0.0000593% x load cycles + 0.00196% x start-stops + 0.00126% x idle hours + 0.00147% x high-power hours. We checked it: their bus data gives 56.5% from load changes, 33.0% from start-stop, and about 989 h of life (they report about 1,000 h).
+- Limits of that measure: it comes from a 2008 bus stack, and one load cycle means idle to rated power and back. Use it to compare our cars with each other, not to predict real life.
+- Pei et al. also found that start-stop wear can be almost removed if the voltage is brought down quickly after stopping.
+
+### Do not carry over from the mid-term report
+- Values without a source: 60 kW, 5 kWh, 1.5 kW/s, 1,850 kg, Crr, area.
+- "A fuel cell responds slowly." Argonne found a high dynamic response in the Mirai [1]. Use wear and lost braking energy instead.
+- The old results (23%, 37%, 0.70 kg/100 km). They came from the old model.
+
+## Title
+- New title: "Hybrid Case Study of a Hydrogen-Battery Electric Vehicle using Artificial Intelligence in Blender Software". The team decided to remove "robotics" on 28 Dec 2026.
+- Use exactly the same title on the cover, declaration and certificate.
+- "Artificial Intelligence" is in the title, so the learning-based EMS must be done.
+
+## To confirm with Dr. Alka Singh
+- Her exact designation, for the certificate.
+- Whether help from AI tools has to be declared.

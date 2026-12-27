@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Large datasets: download links are in SETUP.md
+02_data/raw/ev_bmw_i3/*
+02_data/raw/fuel_cell_mirai/*
+!02_data/raw/**/about_*.txt
+!02_data/raw/**/put_*.txt
+
+# Research papers: download links are in SETUP.md
+01_references/papers/*.pdf
+
+# Office and system temporary files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# MATLAB and Simulink generated files
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+
+# Blender backups and renders
+*.blend[0-9]*
+06_blender/render/
+
+# Editor settings
+.vscode/
+.idea/

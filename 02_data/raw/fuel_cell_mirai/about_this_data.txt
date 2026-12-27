@@ -1,0 +1,6 @@
+Toyota Mirai lab tests by Argonne, source [3].
+Downloaded from https://www.anl.gov/node/279866 (2016 Toyota Mirai.zip). Keep the zip as it is.
+
+43 test files, plus a test summary (Excel) and a report (PDF).
+Test we need: 61712010, city cycle (UDDS) driven twice at about 22 C. The second run is the hot start.
+It used 78.1 g of hydrogen over 7.44 miles, which is about 217 Wh/km, the same as Table 4 in source [1].

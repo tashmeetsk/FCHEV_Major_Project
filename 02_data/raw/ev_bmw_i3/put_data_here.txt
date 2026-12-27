@@ -1,0 +1,3 @@
+BMW i3 driving data, source [4]:
+https://ieee-dataport.org/open-access/battery-and-heating-data-real-driving-cycles
+Needs an IEEE DataPort login. Unzip it here and do not edit the files.
