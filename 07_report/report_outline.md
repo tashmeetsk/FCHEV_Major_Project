@@ -38,7 +38,11 @@ This is the running checklist for the final report. Add to it whenever a step is
 - Drive cycle: EPA city cycle (UDDS), 1,370 points, 11.99 km. The EPA file in mph matches our m/s file at every point.
 - Results: peak 40.8 kW, average 4.4 kW, peak braking -32.2 kW, driving 1.68 kWh, braking 0.81 kWh (48%), 17 stops.
 - Check: our 139.8 Wh/km at the wheels against about 142.8 Wh/km from the Argonne test, about 2% apart. The 142.8 is our calculation: 217.3 (Table A-1, p. 870) x 0.657 (Table 3, p. 867). It is not printed in the paper. Page numbers are from the journal version.
-- Mirai test 61712010, second run (hot-start city cycle): 78.1 g hydrogen, 217 Wh/km.
+- Mirai test 61712010, second run (hot-start city cycle), from the raw data: 11.98 km, 78.1 g hydrogen, 217 Wh/km (same as Table 4 in [1]). Fuel cell peak 35.7 kW, battery peak 19.0 kW giving and 29.0 kW charging, fuel cell gives no power 53% of the time and switches on 55 times, battery charge 59.0% to 60.5%.
+- The Mirai file also has a measured wheel force. It leaves out the tyre losses on the test rollers, so do not compare it with our wheel power.
+
+- BMW i3 trip A05 (real car, 12.4 km, 22.8 min, chosen because it is closest to our city cycle): peak 88.5 kW out, 52.0 kW in, 2.18 kWh out, 0.68 kWh put back (31%), 121 Wh/km, charge 66.7% to 60.2%. The i3 is a different car, so use it to show how a battery behaves, not to compare energy with the Mirai body.
+- The BMW page says 72 trips, but the zip has 70 trip files.
 
 ### Chapters 4 to 7
 - Fuel cell: stack 114.6 kW, net system 90 kW, peak efficiency 63.7%, 58% at 25% power [1].

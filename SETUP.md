@@ -29,7 +29,7 @@ These are too large for GitHub (about 1.1 GB together). Keep the file names exac
 
 `Simulation Data.zip` on the BMW page (315 MB) is optional. We do not use it at present.
 
-The city drive cycle is already in the repo.
+The city drive cycle is already in the repo. So is `02_data/processed/mirai_city_test.csv`, the one Mirai test we use, so you only need the big Mirai zip if you want to run `mirai_extract.py` again.
 
 ## 5. Download the papers
 Save them in `01_references/papers/`.

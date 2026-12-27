@@ -1,1 +1,9 @@
 Cleaned data made by our scripts goes here.
+
+mirai_city_test.csv  made by 03_code/mirai_extract.py from Argonne test 61712010, source [3].
+  phase 1 = cold-start city cycle, phase 2 = hot-start city cycle, 0 = car not on the cycle
+  battery_kW: positive = giving power, negative = charging
+
+Attribution required by Argonne: This data is from the Downloadable Dynamometer Database and was
+generated at the Advanced Mobility Technology Laboratory (AMTL) at Argonne National Laboratory
+under the funding and guidance of the U.S. Department of Energy (DOE).
