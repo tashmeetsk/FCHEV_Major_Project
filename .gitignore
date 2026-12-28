@@ -34,3 +34,6 @@ slprj/
 # Editor settings
 .vscode/
 .idea/
+
+# Stray program logs
+logs/
