@@ -59,6 +59,14 @@ This is the running checklist for the final report. Add to it whenever a step is
 - The real Mirai, which has a small battery, used 78.1 g on the same cycle.
 - Assumptions: the fuel cell can follow every power change, stays on at stops, and runs warm. There is no steady data below about 4 kW, so the curve there rests on the idle flow.
 
+### Chapter 5: failure analysis
+- EV: 129 Wh/km, 0.64 kWh saved from braking, 62 min for 400 km at 50 kW.
+- Fuel cell only: 311 Wh/km, nothing saved from braking, under 5 min to refill.
+- Fuel cell wear in one trip: 0.000742% from 12.5 full load changes, 0.000213% from 608 s of idling, 0.00196% from one start and stop. While driving, load changes are 78% of the wear. On one short trip, the start and stop is 67% of the total.
+- How load changes are counted: add every rise in power and divide by 90 kW. Pei et al. tested full swings from idle to rated power, so counting partial swings in proportion is our assumption.
+- We did not calculate battery wear. Say so.
+- Hypothesis: see hypothesis.md.
+
 ### Chapters 4 to 7
 - Fuel cell: stack 114.6 kW, net system 90 kW, peak efficiency 63.7%, 58% at 25% power [1].
 - State that equal weight is a simplification, then show the effect of a heavier EV battery.

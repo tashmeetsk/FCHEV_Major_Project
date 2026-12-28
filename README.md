@@ -41,8 +41,8 @@ Follow `SETUP.md`. It covers installing Python packages and downloading the data
 | 3. Data | Done. BMW i3 and Mirai graphs are in 04_results/figures. |
 | 4. EV model | Done. Checked against 32 real BMW i3 trips. |
 | 5. Fuel-cell-only model | Done. Checked against two real Mirai drives. |
-| 6. Failure analysis | To do |
-| 7. Hypothesis | Draft only |
+| 6. Failure analysis | Done |
+| 7. Hypothesis | Draft in 07_report/hypothesis.md. Team to agree before step 8. |
 | 8. Hybrid and power management | To do |
 | 9. Comparison | To do |
 | 10. Blender | To do |

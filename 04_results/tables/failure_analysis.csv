@@ -1,0 +1,8 @@
+measure,battery_only_EV,fuel_cell_only
+Energy used (Wh/km),129.18348400852227,310.85019689274793
+Braking energy saved (kWh),0.6356170262856984,0.0
+Refill for 400 km (min),62.00807232409068,5.0
+Full load changes,,12.513685134504279
+Wear from load changes (%),,0.0007420615284761037
+Wear from one start and stop (%),,0.00196
+Wear from idling (%),,0.00021280000000000002
