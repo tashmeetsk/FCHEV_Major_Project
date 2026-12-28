@@ -46,4 +46,4 @@ Follow `SETUP.md`. It covers installing Python packages and downloading the data
 | 8. Hybrid and power management | Simple rules and first AI version done (03_code/ai_training.ipynb). Simulink to do. |
 | 9. Comparison | To do |
 | 10. Blender | To do |
-| 11. Report and slides | To do |
+| 11. Report and slides | BTP-1 report in 07_report/BTP1_report.docx. Slides are online. |
