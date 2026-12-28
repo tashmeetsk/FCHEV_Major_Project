@@ -41,9 +41,12 @@ with ZipFile(ZIP) as z:
     d = read(z, 61712010, [VOLT, AMP, CHARGE])
     d = d[d[VOLT] > 150]                            # skip moments when it is switched off
     X = np.column_stack([np.ones(len(d)), d[AMP], d[CHARGE]])
-    ohm = abs(np.linalg.lstsq(X, d[VOLT], rcond=None)[0][1])
+    fit = np.linalg.lstsq(X, d[VOLT], rcond=None)[0]
+    ohm = abs(fit[1])
+    volts = fit[0] + fit[2] * d[CHARGE].mean()      # voltage with no current flowing
     loss = (d[AMP]**2 * ohm).sum()                  # heat = current^2 x resistance
     moved = (d[VOLT] * d[AMP]).abs().sum()          # energy going in and out
+    print(f"Battery voltage        : {volts:.0f} V")
     print(f"Battery resistance     : {ohm:.2f} ohm")
     print(f"Energy lost, each way  : {loss / moved * 100:.1f} %")
 

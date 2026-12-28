@@ -27,14 +27,14 @@ from failure_analysis import fuel_cell_wear
 
 # ---- Battery ----
 BATTERY = 1.6                   # kWh, same as the Mirai [1]
-BATTERY_EFF = 0.95              # 5% lost each way (practice_extract.py)
+VOLTS, OHM = 277, 0.44          # battery voltage and resistance (practice_extract.py)
 MAX_GIVE = 29                   # kW, most the Mirai battery gave [3]
 MAX_TAKE = 31                   # kW, most it took [3]
 LOW, TARGET, HIGH = 40, 60, 80  # % charge, our choice
 
 # ---- Rule settings (hybrid_tune.py) ----
 AVERAGE_TIME = 60               # seconds
-CORRECTION = 0.5                # kW for every 1% away from the target
+CORRECTION = 0.25               # kW for every 1% away from the target
 
 
 def power_needed(t, v):
@@ -69,8 +69,10 @@ def drive_once(need, manager, charge):
         P_fc = min(max(wish, P - give), P + take)
         P_fc = min(max(P_fc, P_accessories), MAX_POWER)  # rule 4: always on
         P_bat = max(P - P_fc, -take)                     # the brakes waste any extra
-        # Battery: a bit more leaves than we get, a bit less arrives than we send
-        energy -= (P_bat / BATTERY_EFF if P_bat > 0 else P_bat * BATTERY_EFF) / 3600
+        # Battery current from its power. Heat lost = current^2 x resistance,
+        # so high power wastes more energy than low power.
+        amps = (VOLTS - np.sqrt(VOLTS**2 - 4 * OHM * P_bat * 1000)) / (2 * OHM)
+        energy -= VOLTS * amps / 1000 / 3600
         charge = energy / BATTERY * 100
         fuel_cell.append(P_fc)
         battery.append(P_bat)

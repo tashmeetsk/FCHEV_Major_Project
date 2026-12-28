@@ -68,16 +68,23 @@ This is the running checklist for the final report. Add to it whenever a step is
 - Hypothesis: see hypothesis.md.
 
 ### Chapter 6: hybrid with simple rules
-- Battery: 1.6 kWh [1], 5% lost each way, 29 kW giving and 31 kW taking at most, all from the Mirai tests. Charge kept between 40% and 80%, target 60% (our choice).
-- Rules: the fuel cell follows a 60 s running average of the power needed, plus 0.5 kW for every 1% the charge is below 60%. The battery covers the rest. The fuel cell stays on.
-- Settings were picked on five practice drives (highway, WLTP, US06, JC08, NEDC), never on the city cycle.
-- The trip is repeated until the battery ends with the charge it started with (60.4%).
-- City result: 80.2 g hydrogen against 111.9 g (-28%), 223 Wh/km, range 748 km, peak 21.1 kW against 50.1 kW, full load changes 1.4 against 12.5 (-88%). Wear while driving 0.12 against 0.97 (0.001%). Including one start and stop, 2.08 against 2.93 (-29%).
-- Practice drives: hydrogen 19% lower on average, and load changes 81% lower. Drives with less braking save less.
-- The hybrid uses more energy per km than the EV (223 against 129 Wh/km), as we expected.
-- The real Mirai used 78.1 g on this cycle. Its control is different, so this only shows our result is realistic.
-- Idling matters here: if below 2 kW counts as idling, driving wear is 0.24 against 0.98, still 76% lower.
+- Battery: 1.6 kWh [1], 277 V, 0.44 ohm, 29 kW giving and 31 kW taking at most, all from the Mirai tests. Loss is current^2 x resistance. An earlier version used a flat 5% loss and gave 80.2 g (-28%). The current-based loss is stricter, so we use it.
+- Charge kept between 40% and 80%, target 60% (our choice).
+- Rules: the fuel cell follows a 60 s running average of the power needed, plus 0.25 kW for every 1% the charge is below 60%. The battery covers the rest. The fuel cell stays on.
+- Settings were picked on five practice drives with one score: hydrogen % + 0.25 x load change %. The city cycle was not used.
+- City result: 83.4 g hydrogen against 111.9 g (-25%), 232 Wh/km, range 719 km, full load changes 1.2 against 12.5 (-90%). Wear while driving 0.08 against 0.97 (0.001%). With one start and stop, 2.04 against 2.93 (-30%).
+- The trip repeats until the battery ends with the charge it started with.
+- The hybrid uses more energy per km than the EV (232 against 129 Wh/km), as we expected.
+- The real Mirai used 78.1 g on this cycle. Use it only as a reality check.
 - Not included: battery wear, and a change in car weight.
+
+### Chapter 6: first AI version
+- Neural network with 6 inputs, 8 hidden units and 65 weights. It changes the fuel cell power by up to 3 kW each second. Same safety rules as the simple controller.
+- Trained by an evolution strategy (a type of reinforcement learning): 64 players, best 10 kept, 150 rounds, three random starts. About 2 minutes, no GPU.
+- Practice score: 86.3 to 86.5 for the three AIs, 88.4 for the rules (lower is better).
+- City exam: the AI chosen on practice used 82.6 g and 0.8 load changes; the rules used 83.4 g and 1.2. All three AIs gave similar results (82.5 to 82.7 g).
+- Say it plainly: the hydrogen gain over the rules is about 1%. The clearer gain is smoother running. The exam is one drive cycle.
+- The AI keeps the battery fuller (about 70%) than the rules (about 59%).
 
 ### Chapters 4 to 7
 - Fuel cell: stack 114.6 kW, net system 90 kW, peak efficiency 63.7%, 58% at 25% power [1].

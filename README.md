@@ -43,7 +43,7 @@ Follow `SETUP.md`. It covers installing Python packages and downloading the data
 | 5. Fuel-cell-only model | Done. Checked against two real Mirai drives. |
 | 6. Failure analysis | Done |
 | 7. Hypothesis | Done. Written before any hybrid run, in 07_report/hypothesis.md. |
-| 8. Hybrid and power management | Simple rules done. AI version and Simulink to do. |
+| 8. Hybrid and power management | Simple rules and first AI version done (03_code/ai_training.ipynb). Simulink to do. |
 | 9. Comparison | To do |
 | 10. Blender | To do |
 | 11. Report and slides | To do |

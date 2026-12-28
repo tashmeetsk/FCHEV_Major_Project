@@ -1,0 +1,6 @@
+car,hydrogen_g,load_changes,hydrogen_pct,load_changes_pct,score
+Fuel cell only,111.85,12.51,100.0,100.0,125.0
+Simple rules,83.41,1.24,74.57,9.94,77.05
+AI 1,82.48,0.77,73.74,6.13,75.27
+AI 2,82.68,0.73,73.92,5.8,75.37
+AI 3 (chosen),82.63,0.77,73.88,6.17,75.42
