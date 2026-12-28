@@ -27,3 +27,5 @@ The numbers match the source sheet.
 [12] P. Pei, Q. Chang, and T. Tang, "A quick evaluating method for automotive fuel cell lifetime," *International Journal of Hydrogen Energy*, vol. 33, no. 14, pp. 3829-3836, 2008, doi: 10.1016/j.ijhydene.2008.04.048.
 
 [13] A. Ragab, M. I. Marei, and M. Mokhtar, "Comprehensive study of fuel cell hybrid electric vehicles: Classification, topologies, and control system comparisons," *Applied Sciences*, vol. 13, no. 24, art. 13057, 2023, doi: 10.3390/app132413057.
+
+[14] Idaho National Laboratory, "2014 BMW i3: Advanced Vehicle Testing - Baseline Vehicle Testing Results," U.S. Department of Energy, Advanced Vehicle Testing Activity. [Online]. Available: https://avt.inl.gov/sites/default/files/pdf/fsev/fact2014bmwi3ev.pdf

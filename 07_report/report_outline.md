@@ -23,7 +23,7 @@ This is the running checklist for the final report. Add to it whenever a step is
 | 1. Introduction | Background, problem statement, objectives, scope | 2 | Draft ready |
 | 2. Literature review | What others have done, and the gap | 2 | To do |
 | 3. Data and vehicle model | Sources, car values, drive cycle, power needed, check against the real test | 3 | Data collected |
-| 4. Battery-only and fuel-cell-only cars | Models, and checks against real data | 4, 5 | To do |
+| 4. Battery-only and fuel-cell-only cars | Models, and checks against real data | 4, 5 | EV done, fuel cell to do |
 | 5. Where each falls short, and our hypothesis | Comparison of the two, then the hypothesis | 6, 7 | To do |
 | 6. Hybrid and power management | Hybrid model, EMS methods, Simulink model | 8 | To do |
 | 7. Results and comparison | All three cars on the same measures | 9 | To do |
@@ -43,6 +43,13 @@ This is the running checklist for the final report. Add to it whenever a step is
 
 - BMW i3 trip A05 (real car, 12.4 km, 22.8 min, chosen because it is closest to our city cycle): peak 88.5 kW out, 52.0 kW in, 2.18 kWh out, 0.68 kWh put back (31%), 121 Wh/km, charge 66.7% to 60.2%. The i3 is a different car, so use it to show how a battery behaves, not to compare energy with the Mirai body.
 - The BMW page says 72 trips, but the zip has 70 trip files.
+
+### Chapter 4: battery-only EV
+- Drive efficiency from the Mirai test: 0.82 battery to wheels, 0.84 wheels to battery, 0.41 kW when stopped. The measured power includes the fuel cell's air compressor and pumps. Taking them out changes the efficiencies by about 0.01, so we left them in.
+- City cycle, 60 kWh: 2.18 kWh out, 0.64 kWh recovered (29%), 1.55 kWh net, 129 Wh/km, peak 50.6 kW out and 26.4 kW in, city range 464 km.
+- Check on 32 summer BMW i3 trips (562 km): 80.7 kWh from the model against 75.0 kWh measured (+8%). Typical error on one trip 13%, largest 38%. It reads low on some short trips and high on the longest ones. Accessories are a fixed 0.41 kW in the model, but real trips use cabin cooling and heating.
+- To match the Mirai's city range on 5 kg of hydrogen (767 km), the EV needs about 111 kWh and 802 kg of battery, 16 h at 7 kW, or 106 min to 80% at 50 kW. A 350 kW charger would be much faster.
+- Limits: city range from a warm test cycle, with no cabin heating or cooling and the full battery used. Real range is lower. The Bolt, a lighter car with the same 60 kWh, is rated at 238 miles (383 km) [10].
 
 ### Chapters 4 to 7
 - Fuel cell: stack 114.6 kW, net system 90 kW, peak efficiency 63.7%, 58% at 25% power [1].
