@@ -23,7 +23,7 @@ This is the running checklist for the final report. Add to it whenever a step is
 | 1. Introduction | Background, problem statement, objectives, scope | 2 | Draft ready |
 | 2. Literature review | What others have done, and the gap | 2 | To do |
 | 3. Data and vehicle model | Sources, car values, drive cycle, power needed, check against the real test | 3 | Data collected |
-| 4. Battery-only and fuel-cell-only cars | Models, and checks against real data | 4, 5 | EV done, fuel cell to do |
+| 4. Battery-only and fuel-cell-only cars | Models, and checks against real data | 4, 5 | Models done, chapter to write |
 | 5. Where each falls short, and our hypothesis | Comparison of the two, then the hypothesis | 6, 7 | To do |
 | 6. Hybrid and power management | Hybrid model, EMS methods, Simulink model | 8 | To do |
 | 7. Results and comparison | All three cars on the same measures | 9 | To do |
@@ -50,6 +50,14 @@ This is the running checklist for the final report. Add to it whenever a step is
 - Check on 32 summer BMW i3 trips (562 km): 80.7 kWh from the model against 75.0 kWh measured (+8%). Typical error on one trip 13%, largest 38%. It reads low on some short trips and high on the longest ones. Accessories are a fixed 0.41 kW in the model, but real trips use cabin cooling and heating.
 - To match the Mirai's city range on 5 kg of hydrogen (767 km), the EV needs about 111 kWh and 802 kg of battery, 16 h at 7 kW, or 106 min to 80% at 50 kW. A 350 kW charger would be much faster.
 - Limits: city range from a warm test cycle, with no cabin heating or cooling and the full battery used. Real range is lower. The Bolt, a lighter car with the same 60 kWh, is rated at 238 miles (383 km) [10].
+
+### Chapter 4: fuel-cell-only car
+- Hydrogen curve fitted to Argonne's steady mapping tests (61712037, 61712049, 61712057), 168 blocks of 20 s: hydrogen kW = 0.146 + 1.513 P + 0.00984 P^2. The 0.146 kW is the idle flow of 4.39 g/h [1].
+- Best efficiency 62.9% (Argonne 63.7%). 57.5% at 22.5 kW (Argonne 58% at 25% of maximum).
+- Check on two drives not used for the fit: city x 2, 165.5 g against 161.1 g measured (+2.7%); WLTP, 194.3 g against 191.0 g (+1.7%). This checks the hydrogen curve, not the whole car.
+- City cycle: 111.9 g hydrogen, 0.93 kg/100 km, 311 Wh/km, average efficiency 59%, peak 50.1 kW, braking loss 0.81 kWh at the wheels, range 536 km on 5 kg. Power rises by up to 11.4 kW and drops by up to 13.2 kW in one second.
+- The real Mirai, which has a small battery, used 78.1 g on the same cycle.
+- Assumptions: the fuel cell can follow every power change, stays on at stops, and runs warm. There is no steady data below about 4 kW, so the curve there rests on the idle flow.
 
 ### Chapters 4 to 7
 - Fuel cell: stack 114.6 kW, net system 90 kW, peak efficiency 63.7%, 58% at 25% power [1].
