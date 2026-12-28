@@ -9,7 +9,7 @@ Charger power: [8]. Use the wear numbers only to compare our own cars.
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from ev_model import PROJECT, load_udds, battery_power, P_accessories
+from ev_model import PROJECT, load_udds, battery_power
 from fuel_cell_model import fuel_cell_power, hydrogen_kW, MAX_POWER
 
 # ---- Pei et al. [12]: performance lost, in % ----
@@ -17,13 +17,14 @@ WEAR_LOAD = 0.0000593           # one full load change (idle to rated power)
 WEAR_START = 0.00196            # one start and stop
 WEAR_IDLE = 0.00126             # one hour of idling
 WEAR_HIGH = 0.00147             # one hour near full power
+IDLE_BELOW = 1                  # kW, about 1% of full power counts as idling (our choice)
 
 
 def fuel_cell_wear(P):
     """Fuel cell wear in one trip (1 s steps). Returns each part, in %."""
     # Add up every rise in power. 90 kW of rises = one full load change.
     load_changes = np.maximum(np.diff(P), 0).sum() / MAX_POWER
-    idle_hours = (P < P_accessories + 0.01).sum() / 3600
+    idle_hours = (P < IDLE_BELOW).sum() / 3600
     high_hours = (P > 0.9 * MAX_POWER).sum() / 3600
     return {"load_changes": load_changes,
             "load": load_changes * WEAR_LOAD,
@@ -61,7 +62,7 @@ if __name__ == "__main__":
     print()
     print("Fuel cell wear in one trip (fuel-cell-only car)")
     print(f"  Full load changes          : {w['load_changes']:.1f}")
-    print(f"  Seconds idling             : {(P_fc < P_accessories + 0.01).sum()}")
+    print(f"  Seconds idling             : {(P_fc < IDLE_BELOW).sum()}")
     for key, name in [("load", "Load changes"), ("start", "One start and stop"),
                       ("idle", "Idling"), ("high", "High power")]:
         print(f"  {name:<27}: {w[key]:.6f} %  ({w[key] / total * 100:.0f}% of the wear)")

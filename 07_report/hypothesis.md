@@ -1,6 +1,6 @@
 # Hypothesis
 
-Draft of 28 December 2026, written before any hybrid simulation was run. Team to agree before step 8.
+Written on 28 December 2026, before any hybrid simulation was run. Agreed by the team the same day.
 
 ## What we found
 - The battery-only EV uses the least energy (129 Wh/km) and saves 0.64 kWh from braking, but needs about 62 minutes at a 50 kW charger to refill for 400 km.

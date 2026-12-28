@@ -62,10 +62,22 @@ This is the running checklist for the final report. Add to it whenever a step is
 ### Chapter 5: failure analysis
 - EV: 129 Wh/km, 0.64 kWh saved from braking, 62 min for 400 km at 50 kW.
 - Fuel cell only: 311 Wh/km, nothing saved from braking, under 5 min to refill.
-- Fuel cell wear in one trip: 0.000742% from 12.5 full load changes, 0.000213% from 608 s of idling, 0.00196% from one start and stop. While driving, load changes are 78% of the wear. On one short trip, the start and stop is 67% of the total.
+- Fuel cell wear in one trip: 0.000742% from 12.5 full load changes, 0.000223% from 637 s of idling (below 1 kW, our choice), 0.00196% from one start and stop. While driving, load changes are 77% of the wear. On one short trip, the start and stop is 67% of the total.
 - How load changes are counted: add every rise in power and divide by 90 kW. Pei et al. tested full swings from idle to rated power, so counting partial swings in proportion is our assumption.
 - We did not calculate battery wear. Say so.
 - Hypothesis: see hypothesis.md.
+
+### Chapter 6: hybrid with simple rules
+- Battery: 1.6 kWh [1], 5% lost each way, 29 kW giving and 31 kW taking at most, all from the Mirai tests. Charge kept between 40% and 80%, target 60% (our choice).
+- Rules: the fuel cell follows a 60 s running average of the power needed, plus 0.5 kW for every 1% the charge is below 60%. The battery covers the rest. The fuel cell stays on.
+- Settings were picked on five practice drives (highway, WLTP, US06, JC08, NEDC), never on the city cycle.
+- The trip is repeated until the battery ends with the charge it started with (60.4%).
+- City result: 80.2 g hydrogen against 111.9 g (-28%), 223 Wh/km, range 748 km, peak 21.1 kW against 50.1 kW, full load changes 1.4 against 12.5 (-88%). Wear while driving 0.12 against 0.97 (0.001%). Including one start and stop, 2.08 against 2.93 (-29%).
+- Practice drives: hydrogen 19% lower on average, and load changes 81% lower. Drives with less braking save less.
+- The hybrid uses more energy per km than the EV (223 against 129 Wh/km), as we expected.
+- The real Mirai used 78.1 g on this cycle. Its control is different, so this only shows our result is realistic.
+- Idling matters here: if below 2 kW counts as idling, driving wear is 0.24 against 0.98, still 76% lower.
+- Not included: battery wear, and a change in car weight.
 
 ### Chapters 4 to 7
 - Fuel cell: stack 114.6 kW, net system 90 kW, peak efficiency 63.7%, 58% at 25% power [1].
